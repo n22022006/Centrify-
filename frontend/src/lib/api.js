@@ -64,13 +64,42 @@ export async function apiRequest(path, options = {}) {
     headers.set('Content-Type', 'application/json');
   }
 
-  const response = await fetch(buildApiUrl(path), {
+  const method = String(options.method || 'GET').toUpperCase();
+  const isIdempotent = method === 'GET' || method === 'HEAD';
+  const maxRetries = options.retries ?? (isIdempotent ? 2 : 0);
+  const fetchInit = {
     ...options,
     headers,
     body: isFormData || !options.body || typeof options.body === 'string'
       ? options.body
       : JSON.stringify(options.body),
-  });
+  };
+
+  let response;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      response = await fetch(buildApiUrl(path), fetchInit);
+      // Retry transient proxy/cold-start errors (502/503/504) on idempotent requests
+      if (isIdempotent && [502, 503, 504].includes(response.status) && attempt < maxRetries) {
+        await new Promise((r) => setTimeout(r, 2500 * (attempt + 1)));
+        continue;
+      }
+      break;
+    } catch (networkErr) {
+      // Browser surfaces Render 502 cold starts (missing CORS headers) as TypeError: Failed to fetch
+      if (attempt < maxRetries) {
+        await new Promise((r) => setTimeout(r, 2500 * (attempt + 1)));
+        continue;
+      }
+      const err = new Error(
+        'Server is waking up or temporarily unreachable. Please wait a few seconds and try again.'
+      );
+      err.status = 503;
+      err.code = 'SERVER_UNAVAILABLE';
+      err.cause = networkErr;
+      throw err;
+    }
+  }
 
   let data = null;
   const contentType = response.headers.get('content-type') || '';
