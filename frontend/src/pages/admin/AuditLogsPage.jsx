@@ -2,12 +2,12 @@ import React, { useEffect, useState, useCallback } from 'react';
 import {
   Search,
   RefreshCw,
-  Loader2,
   ClipboardList,
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
 import DashboardLayout from '../../components/DashboardLayout';
+import { TableSkeleton } from '../../components/Skeleton';
 import { apiRequest } from '../../lib/api';
 import { formatDisplayDateTime } from '../../lib/validation';
 
@@ -97,10 +97,7 @@ export default function AuditLogsPage() {
 
       <div className="card overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center py-16 text-slate-500">
-            <Loader2 className="h-6 w-6 animate-spin text-[#2563EB]" />
-            <span className="ml-2 text-sm">Loading audit logs...</span>
-          </div>
+          <TableSkeleton rows={6} columns={5} />
         ) : logs.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-6 py-16 text-center text-slate-500">
             <ClipboardList className="h-8 w-8 text-slate-300" />

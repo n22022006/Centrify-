@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import DashboardLayout from '../../components/DashboardLayout';
+import { TableSkeleton } from '../../components/Skeleton';
 import { apiRequest } from '../../lib/api';
 import { formatDisplayDate } from '../../lib/validation';
 
@@ -391,10 +392,7 @@ export default function ManageGeneralsPage() {
           )}
 
           {loading ? (
-            <div className="flex items-center justify-center py-16 text-slate-500">
-              <Loader2 className="h-6 w-6 animate-spin text-[#2563EB]" />
-              <span className="ml-2 text-sm">Loading staff accounts...</span>
-            </div>
+            <TableSkeleton rows={4} columns={5} />
           ) : generals.length === 0 ? (
             <div className="px-6 py-16 text-center text-sm text-slate-500">
               No General accounts created yet. Use the form on the left to provision your first department issuer.

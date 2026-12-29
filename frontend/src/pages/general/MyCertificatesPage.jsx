@@ -12,6 +12,7 @@ import DashboardLayout from '../../components/DashboardLayout';
 import StatusBadge from '../../components/StatusBadge';
 import QRModal from '../../components/QRModal';
 import RevokeModal from '../../components/RevokeModal';
+import { TableSkeleton } from '../../components/Skeleton';
 import { apiRequest, downloadPdfArtifact } from '../../lib/api';
 import { formatDisplayDate } from '../../lib/validation';
 
@@ -110,10 +111,7 @@ export default function MyCertificatesPage() {
       {/* Table */}
       <div className="card overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center py-16 text-slate-500">
-            <Loader2 className="h-6 w-6 animate-spin text-[#2563EB]" />
-            <span className="ml-2 text-sm">Loading certificates...</span>
-          </div>
+          <TableSkeleton rows={6} columns={6} />
         ) : certs.length === 0 ? (
           <div className="px-6 py-16 text-center text-sm text-slate-500">
             No matching certificates found.

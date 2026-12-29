@@ -1,19 +1,15 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { Loader2, ShieldAlert } from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { DashboardPageSkeleton } from './Skeleton';
 
 export default function ProtectedRoute({ allowedRoles = [], children }) {
   const { profile, loading, isAuthenticated } = useAuth();
   const location = useLocation();
 
   if (loading) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 text-slate-600">
-        <Loader2 className="h-8 w-8 animate-spin text-[#2563EB]" />
-        <p className="mt-3 text-sm font-medium">Verifying staff session...</p>
-      </div>
-    );
+    return <DashboardPageSkeleton />;
   }
 
   if (!isAuthenticated) {

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import DashboardLayout from '../../components/DashboardLayout';
 import TemplatePlacementEditor from '../../components/TemplatePlacementEditor';
+import { CardGridSkeleton } from '../../components/Skeleton';
 import { apiRequest, buildApiUrl, getStoredToken, resolveAssetUrl } from '../../lib/api';
 
 function fileTypeLabel(mime) {
@@ -460,10 +461,7 @@ export default function TemplatesPage() {
         )}
 
         {loadingList ? (
-          <div className="flex items-center justify-center py-14 text-slate-500">
-            <Loader2 className="h-5 w-5 animate-spin text-[#2563EB]" />
-            <span className="ml-2 text-sm">Loading saved templates...</span>
-          </div>
+          <CardGridSkeleton count={3} />
         ) : templates.length === 0 ? (
           <div className="px-6 py-14 text-center text-sm text-slate-500">
             No custom templates saved yet. Upload a PNG, JPG, or PDF certificate above to get started.

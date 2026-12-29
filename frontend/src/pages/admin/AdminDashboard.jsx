@@ -17,6 +17,7 @@ import {
 import DashboardLayout from '../../components/DashboardLayout';
 import StatusBadge from '../../components/StatusBadge';
 import QRModal from '../../components/QRModal';
+import { KpiGridSkeleton, TableSkeleton } from '../../components/Skeleton';
 import { apiRequest, downloadPdfArtifact } from '../../lib/api';
 import { formatDisplayDate } from '../../lib/validation';
 
@@ -127,31 +128,37 @@ export default function AdminDashboard() {
       }
     >
       {/* KPI Cards */}
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <MetricCard
-          label="Total Certificates"
-          value={stats.total_certificates}
-          icon={Award}
-          color="bg-blue-50 text-[#2563EB]"
-        />
-        <MetricCard
-          label="Active & Valid"
-          value={stats.active_certificates}
-          icon={CheckCircle2}
-          color="bg-emerald-50 text-[#10B981]"
-        />
-        <MetricCard
-          label="Revoked"
-          value={stats.revoked_certificates}
-          icon={Ban}
-          color="bg-amber-50 text-[#F59E0B]"
-        />
-        <MetricCard
-          label="Active General Accounts"
-          value={`${stats.active_generals} / ${stats.total_generals}`}
-          icon={Users}
-          color="bg-slate-100 text-[#0F172A]"
-        />
+      <div className="mb-6">
+        {loading && stats.total_certificates === 0 && stats.total_generals === 0 ? (
+          <KpiGridSkeleton count={4} />
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <MetricCard
+              label="Total Certificates"
+              value={stats.total_certificates}
+              icon={Award}
+              color="bg-blue-50 text-[#2563EB]"
+            />
+            <MetricCard
+              label="Active & Valid"
+              value={stats.active_certificates}
+              icon={CheckCircle2}
+              color="bg-emerald-50 text-[#10B981]"
+            />
+            <MetricCard
+              label="Revoked"
+              value={stats.revoked_certificates}
+              icon={Ban}
+              color="bg-amber-50 text-[#F59E0B]"
+            />
+            <MetricCard
+              label="Active General Accounts"
+              value={`${stats.active_generals} / ${stats.total_generals}`}
+              icon={Users}
+              color="bg-slate-100 text-[#0F172A]"
+            />
+          </div>
+        )}
       </div>
 
       {/* Department Breakdown */}
@@ -274,10 +281,7 @@ export default function AdminDashboard() {
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center py-16 text-slate-500">
-            <Loader2 className="h-6 w-6 animate-spin text-[#2563EB]" />
-            <span className="ml-2 text-sm">Loading institutional registry...</span>
-          </div>
+          <TableSkeleton rows={6} columns={6} />
         ) : certs.length === 0 ? (
           <div className="px-6 py-16 text-center text-sm text-slate-500">
             No certificates match the current filters.

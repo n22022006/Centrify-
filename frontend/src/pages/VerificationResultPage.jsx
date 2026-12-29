@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Ban,
   XCircle,
-  Loader2,
   Copy,
   Check,
   Printer,
@@ -20,6 +19,7 @@ import {
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { VerificationResultSkeleton } from '../components/Skeleton';
 import { apiRequest } from '../lib/api';
 import { formatDisplayDate, formatDisplayDateTime, normalizeCodeInput } from '../lib/validation';
 
@@ -134,15 +134,7 @@ export default function VerificationResultPage() {
         </div>
 
         {/* Loading */}
-        {state.loading && (
-          <div className="card flex flex-col items-center justify-center px-6 py-20 text-center">
-            <Loader2 className="h-10 w-10 animate-spin text-[#2563EB]" />
-            <p className="mt-4 text-base font-semibold text-[#0F172A]">
-              Checking DEI Centrify Registry...
-            </p>
-            <p className="code-text mt-1 text-sm text-slate-500">{normalizedCode}</p>
-          </div>
-        )}
+        {state.loading && <VerificationResultSkeleton code={normalizedCode} />}
 
         {/* GREEN: ACTIVE */}
         {!state.loading && state.status === 'ACTIVE' && cert && (

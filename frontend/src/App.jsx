@@ -1,7 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { Loader2 } from 'lucide-react';
 import ProtectedRoute from './components/ProtectedRoute';
+import { DashboardPageSkeleton } from './components/Skeleton';
 
 // Eagerly load landing & instant verification result for minimal public latency
 import LandingPage from './pages/LandingPage';
@@ -19,12 +19,7 @@ const ManageGeneralsPage = lazy(() => import('./pages/admin/ManageGeneralsPage')
 const AuditLogsPage = lazy(() => import('./pages/admin/AuditLogsPage'));
 
 function RouteLoader() {
-  return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 text-slate-600">
-      <Loader2 className="h-8 w-8 animate-spin text-[#2563EB]" />
-      <p className="mt-3 text-sm font-medium">Loading Centrify...</p>
-    </div>
-  );
+  return <DashboardPageSkeleton />;
 }
 
 export default function App() {

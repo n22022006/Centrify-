@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, Copy, Check, ExternalLink, Download, Loader2 } from 'lucide-react';
 import { apiRequest, downloadPdfArtifact } from '../lib/api';
+import { Skeleton } from './Skeleton';
 
 export default function QRModal({ certificate, onClose }) {
   const [qrData, setQrData] = useState(null);
@@ -75,9 +76,7 @@ export default function QRModal({ certificate, onClose }) {
 
         <div className="mt-5 flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50 p-6">
           {loading ? (
-            <div className="flex h-48 w-48 items-center justify-center">
-              <Loader2 className="h-8 w-8 animate-spin text-[#2563EB]" />
-            </div>
+            <Skeleton className="h-48 w-48 rounded-lg" />
           ) : qrData?.qr_data_url ? (
             <img
               src={qrData.qr_data_url}

@@ -18,6 +18,7 @@ import CertificatePreview from '../../components/CertificatePreview';
 import StatusBadge from '../../components/StatusBadge';
 import QRModal from '../../components/QRModal';
 import CustomTemplateNoticeModal from '../../components/CustomTemplateNoticeModal';
+import { KpiGridSkeleton, TableSkeleton } from '../../components/Skeleton';
 import { useAuth } from '../../context/AuthContext';
 import { apiRequest, downloadPdfArtifact, resolveAssetUrl } from '../../lib/api';
 import { TEMPLATE_PRESETS } from '../../lib/validation';
@@ -234,25 +235,31 @@ export default function GeneralDashboard() {
       }
     >
       {/* KPI Cards */}
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        <StatCard
-          label="Total Issued by You"
-          value={loadingStats ? '—' : stats.total_issued}
-          icon={Award}
-          color="bg-blue-50 text-[#2563EB]"
-        />
-        <StatCard
-          label="Active Credentials"
-          value={loadingStats ? '—' : stats.active_count}
-          icon={CheckCircle2}
-          color="bg-emerald-50 text-[#10B981]"
-        />
-        <StatCard
-          label="Revoked Credentials"
-          value={loadingStats ? '—' : stats.revoked_count}
-          icon={Ban}
-          color="bg-amber-50 text-[#F59E0B]"
-        />
+      <div className="mb-6">
+        {loadingStats ? (
+          <KpiGridSkeleton count={3} />
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-3">
+            <StatCard
+              label="Total Issued by You"
+              value={stats.total_issued}
+              icon={Award}
+              color="bg-blue-50 text-[#2563EB]"
+            />
+            <StatCard
+              label="Active Credentials"
+              value={stats.active_count}
+              icon={CheckCircle2}
+              color="bg-emerald-50 text-[#10B981]"
+            />
+            <StatCard
+              label="Revoked Credentials"
+              value={stats.revoked_count}
+              icon={Ban}
+              color="bg-amber-50 text-[#F59E0B]"
+            />
+          </div>
+        )}
       </div>
 
       {/* Mode Switch Tabs */}
@@ -961,7 +968,9 @@ export default function GeneralDashboard() {
             View All →
           </Link>
         </div>
-        {recentCerts.length === 0 ? (
+        {loadingStats ? (
+          <TableSkeleton rows={4} columns={5} />
+        ) : recentCerts.length === 0 ? (
           <div className="px-6 py-10 text-center text-sm text-slate-500">
             No certificates issued yet. Use the form above or bulk upload a CSV to get started.
           </div>
